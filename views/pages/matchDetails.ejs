@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Match Details</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <div class="detail-card">
+      <h1><%= match.team1 %> vs <%= match.team2 %></h1>
+      <p><strong>Season:</strong> <%= match.season %></p>
+      <p><strong>Venue:</strong> <%= match.venue %></p>
+      <p><strong>Winner:</strong> <%= match.winner || "Not decided yet" %></p>
+      <p><strong>Status:</strong> <%= match.status %></p>
+      <p><strong>Date:</strong> <%= match.matchDate ? new Date(match.matchDate).toDateString() : "N/A" %></p>
+    </div>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

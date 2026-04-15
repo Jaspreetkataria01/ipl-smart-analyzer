@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="prediction-detail-hero">
+      <div class="prediction-detail-main-card">
+        <div class="prediction-detail-topline">
+          <span class="live-ai-badge">AI MATCH LAB</span>
+          <span class="venue-pill"><%= match.venue || "Venue TBA" %></span>
+        </div>
+
+        <div class="detail-vs-row">
+          <div class="detail-team-box">
+            <h2><%= match.home || match.team1 %></h2>
+            <p>Win Chance: <strong><%= prediction.teamAWinPct %>%</strong></p>
+          </div>
+
+          <div class="detail-vs-center">
+            <span>VS</span>
+            <p><%= match.date || "TBA" %></p>
+          </div>
+
+          <div class="detail-team-box">
+            <h2><%= match.away || match.team2 %></h2>
+            <p>Win Chance: <strong><%= prediction.teamBWinPct %>%</strong></p>
+          </div>
+        </div>
+
+        <div class="winner-highlight-box">
+          <div>
+            <p class="section-mini">PREDICTED WINNER</p>
+            <h3><%= prediction.winner %></h3>
+          </div>
+          <div class="confidence-pill big-confidence">
+            Confidence <span><%= prediction.confidence %>%</span>
+          </div>
+        </div>
+
+        <div class="ai-explanation-grid">
+          <div class="explain-card">
+            <h4>Batting Strength</h4>
+            <p><strong><%= prediction.teamA %>:</strong> <%= prediction.battingStrengthA %></p>
+            <p><strong><%= prediction.teamB %>:</strong> <%= prediction.battingStrengthB %></p>
+          </div>
+
+          <div class="explain-card">
+            <h4>Bowling Strength</h4>
+            <p><strong><%= prediction.teamA %>:</strong> <%= prediction.bowlingStrengthA %></p>
+            <p><strong><%= prediction.teamB %>:</strong> <%= prediction.bowlingStrengthB %></p>
+          </div>
+
+          <div class="explain-card">
+            <h4>Top Projected Scorer</h4>
+            <p><strong>Name:</strong> <%= prediction.projectedTopScorer ? prediction.projectedTopScorer.batter : "N/A" %></p>
+            <p><strong>Team:</strong> <%= prediction.projectedTopScorer ? prediction.projectedTopScorer.team : "N/A" %></p>
+          </div>
+
+          <div class="explain-card">
+            <h4>Top Projected Bowler</h4>
+            <p>
+              <strong>Name:</strong>
+              <%= prediction.projectedTopWicketTaker
+                ? (prediction.projectedTopWicketTaker.PLAYER || prediction.projectedTopWicketTaker.bowler || prediction.projectedTopWicketTaker.name || prediction.projectedTopWicketTaker.player_name || "N/A")
+                : "N/A" %>
+            </p>
+            <p>
+              <strong>Team:</strong>
+              <%= prediction.projectedTopWicketTaker
+                ? (prediction.projectedTopWicketTaker.Team || prediction.projectedTopWicketTaker.team || "N/A")
+                : "N/A" %>
+            </p>
+          </div>
+        </div>
+
+        <div class="ai-why-box">
+          <p class="section-mini">WHY AI CHOSE THIS RESULT</p>
+          <p><%= prediction.reason %></p>
+          <ul class="why-list">
+            <li>Recent batting performance and strike rate were compared.</li>
+            <li>Bowling wickets and economy values were included.</li>
+            <li>Venue effect was added for home-ground advantage.</li>
+            <li>Top players of both teams were weighted more heavily.</li>
+          </ul>
+        </div>
+
+        <div class="prediction-detail-actions">
+          <a href="/predictions" class="btn-primary">Back to Predictions</a>
+          <a href="/matches" class="btn-primary">View Matches</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

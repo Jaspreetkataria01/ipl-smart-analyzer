@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="section-head">
+      <div>
+        <p class="section-mini">FANTASY LAB</p>
+        <h2 class="section-title">Build Your Playing XI</h2>
+      </div>
+    </section>
+
+    <form method="POST" action="/fantasy/save" id="fantasyForm">
+      <div class="fantasy-top-form">
+        <input type="text" name="teamName" placeholder="Your Team Name" required />
+        <input type="text" name="opponentTeamName" placeholder="Opponent Team Name" required />
+      </div>
+
+      <div class="fantasy-layout">
+        <div class="fantasy-pool multi-pool">
+          <div class="pool-section">
+            <h3>Top Batsmen</h3>
+            <div class="fantasy-player-list">
+              <% batsmen.forEach(player => { %>
+                <div
+                  class="fantasy-player-card batsman-card"
+                  data-name="<%= player.name %>"
+                  data-team="<%= player.team %>"
+                  data-role="Batsman"
+                >
+                  <strong><%= player.name %></strong>
+                  <span><%= player.team %></span>
+                  <small>Runs: <%= player.runs %> | SR: <%= player.strikeRate %></small>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+
+          <div class="pool-section">
+            <h3>Top Bowlers</h3>
+            <div class="fantasy-player-list">
+              <% bowlers.forEach(player => { %>
+                <div
+                  class="fantasy-player-card bowler-card"
+                  data-name="<%= player.name %>"
+                  data-team="<%= player.team %>"
+                  data-role="Bowler"
+                >
+                  <strong><%= player.name %></strong>
+                  <span><%= player.team %></span>
+                  <small>Wkts: <%= player.wickets %> | Econ: <%= player.economy %></small>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+
+        <div class="fantasy-ground-wrap">
+          <h3>Your Team XI</h3>
+          <div class="fantasy-ground" id="myTeamGround"></div>
+
+          <h3 style="margin-top:24px;">Opponent Team XI</h3>
+          <div class="fantasy-ground opponent-ground" id="opponentTeamGround"></div>
+        </div>
+      </div>
+
+      <input type="hidden" name="myPlayers" id="myPlayersInput" />
+      <input type="hidden" name="opponentPlayers" id="opponentPlayersInput" />
+
+      <div class="prediction-detail-actions">
+        <button type="submit" class="btn-primary">Save Fantasy Team</button>
+        <a href="/my-fantasy-teams" class="btn-outline">View Saved Teams</a>
+      </div>
+    </form>
+  </main>
+
+<script>
+  const myTeam = [];
+  const opponentTeam = [];
+
+  function updateHiddenInputs() {
+    document.getElementById("myPlayersInput").value = JSON.stringify(myTeam);
+    document.getElementById("opponentPlayersInput").value = JSON.stringify(opponentTeam);
+  }
+
+  function setCaptain(side, name) {
+    const arr = side === "my" ? myTeam : opponentTeam;
+    arr.forEach(p => p.isCaptain = p.name === name);
+    updateHiddenInputs();
+  }
+
+  function setViceCaptain(side, name) {
+    const arr = side === "my" ? myTeam : opponentTeam;
+    arr.forEach(p => p.isViceCaptain = p.name === name);
+    updateHiddenInputs();
+  }
+
+  function setKeeper(side, name) {
+    const arr = side === "my" ? myTeam : opponentTeam;
+    arr.forEach(p => p.isWicketKeeper = p.name === name);
+    updateHiddenInputs();
+  }
+
+  function removePlayer(side, name, cardElement) {
+    const arr = side === "my" ? myTeam : opponentTeam;
+    const index = arr.findIndex(p => p.name === name);
+
+    if (index !== -1) {
+      arr.splice(index, 1);
+    }
+
+    cardElement.remove();
+    updateHiddenInputs();
+  }
+
+  function createGroundPlayer(player, side) {
+    const div = document.createElement("div");
+    div.className = "ground-player";
+    div.innerHTML = `
+      <button type="button" class="remove-player-btn">✕</button>
+      <div class="ground-role-badge">${player.role}</div>
+      <div class="ground-avatar">${player.name.charAt(0).toUpperCase()}</div>
+      <h4>${player.name}</h4>
+      <p>${player.team}</p>
+      <div class="ground-role-options">
+        <label><input type="radio" name="${side}Captain"> C</label>
+        <label><input type="radio" name="${side}ViceCaptain"> VC</label>
+        <label><input type="radio" name="${side}Keeper"> WK</label>
+      </div>
+    `;
+
+    div.querySelector(`input[name="${side}Captain"]`)
+      .addEventListener("click", () => setCaptain(side, player.name));
+
+    div.querySelector(`input[name="${side}ViceCaptain"]`)
+      .addEventListener("click", () => setViceCaptain(side, player.name));
+
+    div.querySelector(`input[name="${side}Keeper"]`)
+      .addEventListener("click", () => setKeeper(side, player.name));
+
+    div.querySelector(".remove-player-btn")
+      .addEventListener("click", () => removePlayer(side, player.name, div));
+
+    return div;
+  }
+
+  function playerAlreadySelected(name) {
+    return myTeam.some(p => p.name === name) || opponentTeam.some(p => p.name === name);
+  }
+
+  document.querySelectorAll(".fantasy-player-card").forEach(card => {
+    card.addEventListener("click", () => {
+      const player = {
+        name: card.dataset.name,
+        team: card.dataset.team,
+        role: card.dataset.role,
+        isCaptain: false,
+        isViceCaptain: false,
+        isWicketKeeper: false
+      };
+
+      if (playerAlreadySelected(player.name)) {
+        alert("This player is already selected.");
+        return;
+      }
+
+      if (myTeam.length < 11) {
+        myTeam.push(player);
+        document.getElementById("myTeamGround").appendChild(createGroundPlayer(player, "my"));
+      } else if (opponentTeam.length < 11) {
+        opponentTeam.push(player);
+        document.getElementById("opponentTeamGround").appendChild(createGroundPlayer(player, "opponent"));
+      } else {
+        alert("Both teams already have 11 players.");
+      }
+
+      updateHiddenInputs();
+    });
+  });
+
+  function validateRoleRules(team, teamLabel) {
+    const batsmen = team.filter(p => p.role === "Batsman").length;
+    const bowlers = team.filter(p => p.role === "Bowler").length;
+    const wicketKeepers = team.filter(p => p.isWicketKeeper).length;
+
+    const realTeamCount = {};
+    team.forEach(player => {
+      realTeamCount[player.team] = (realTeamCount[player.team] || 0) + 1;
+    });
+
+    const maxFromOneTeam = Math.max(...Object.values(realTeamCount));
+
+    if (team.length !== 11) {
+      return `${teamLabel} must have exactly 11 players.`;
+    }
+
+    if (wicketKeepers < 1) {
+      return `${teamLabel} must have at least 1 wicket-keeper.`;
+    }
+
+    if (batsmen < 3 || batsmen > 6) {
+      return `${teamLabel} must have 3 to 6 batsmen.`;
+    }
+
+    if (bowlers < 3 || bowlers > 6) {
+      return `${teamLabel} must have 3 to 6 bowlers.`;
+    }
+
+    if (maxFromOneTeam > 7) {
+      return `${teamLabel} can have maximum 7 players from one real team.`;
+    }
+
+    const captainCount = team.filter(p => p.isCaptain).length;
+    const viceCaptainCount = team.filter(p => p.isViceCaptain).length;
+
+    if (captainCount !== 1) {
+      return `${teamLabel} must have exactly 1 captain.`;
+    }
+
+    if (viceCaptainCount !== 1) {
+      return `${teamLabel} must have exactly 1 vice-captain.`;
+    }
+
+    return null;
+  }
+
+  document.getElementById("fantasyForm").addEventListener("submit", function (e) {
+    const myValidation = validateRoleRules(myTeam, "Your Team");
+    const oppValidation = validateRoleRules(opponentTeam, "Opponent Team");
+
+    if (myValidation) {
+      e.preventDefault();
+      alert(myValidation);
+      return;
+    }
+
+    if (oppValidation) {
+      e.preventDefault();
+      alert(oppValidation);
+      return;
+    }
+  });
+</script>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

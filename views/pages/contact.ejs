@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">GET IN TOUCH</p>
+          <h2 class="section-title">Contact Us</h2>
+        </div>
+      </div>
+
+      <% if (message) { %>
+        <div class="contact-message-box"><%= message %></div>
+      <% } %>
+
+      <form method="POST" action="/contact" class="contact-form-card">
+        <div class="contact-form-grid">
+          <input type="text" name="name" placeholder="Your Name" required />
+          <input type="email" name="email" placeholder="Your Email" required />
+        </div>
+
+        <textarea
+          name="message"
+          rows="6"
+          placeholder="Write your message here..."
+          required
+        ></textarea>
+
+        <button type="submit" class="btn-primary">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

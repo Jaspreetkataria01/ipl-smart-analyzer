@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">MY SAVED FANTASY</p>
+          <h2 class="section-title">Saved Fantasy Teams</h2>
+        </div>
+        <a href="/fantasy" class="btn-primary">Create New Team</a>
+      </div>
+
+      <% if (!teams || teams.length === 0) { %>
+        <div class="empty-fantasy-box">
+          <h3>No fantasy teams saved yet</h3>
+          <p>Create your first fantasy XI and save it with AI prediction.</p>
+          <a href="/fantasy" class="btn-primary">Build Fantasy Team</a>
+        </div>
+      <% } %>
+
+      <% if (teams && teams.length > 0) { %>
+        <div class="fantasy-saved-grid">
+          <% teams.forEach(team => { %>
+            <div class="fantasy-saved-card">
+              <div class="fantasy-saved-top">
+                <span class="live-ai-badge">MY XI</span>
+                <span class="venue-pill">
+                  Saved on
+                  <%= new Date(team.createdAt).toLocaleDateString("en-CA") %>
+                </span>
+              </div>
+
+              <div class="fantasy-saved-vs">
+                <h3><%= team.teamName %></h3>
+                <span>VS</span>
+                <h3><%= team.opponentTeamName %></h3>
+              </div>
+
+              <div class="fantasy-saved-stats">
+                <div class="feature-ai-box">
+                  <span class="stat-label">Predicted Winner</span>
+                  <span class="stat-value small-value">
+                    <%= team.prediction?.predictedWinner || "N/A" %>
+                  </span>
+                </div>
+
+                <div class="feature-ai-box">
+                  <span class="stat-label">Your Win Chance</span>
+                  <span class="stat-value">
+                    <%= team.prediction?.myWinChance ?? 0 %>%
+                  </span>
+                </div>
+
+                <div class="feature-ai-box">
+                  <span class="stat-label">Opponent Win Chance</span>
+                  <span class="stat-value">
+                    <%= team.prediction?.opponentWinChance ?? 0 %>%
+                  </span>
+                </div>
+
+                <div class="feature-ai-box">
+                  <span class="stat-label">Top Scorer</span>
+                  <span class="stat-value small-value">
+                    <%= team.prediction?.topScorer || "N/A" %>
+                  </span>
+                </div>
+
+                <div class="feature-ai-box">
+                  <span class="stat-label">Top Bowler</span>
+                  <span class="stat-value small-value">
+                    <%= team.prediction?.topBowler || "N/A" %>
+                  </span>
+                </div>
+
+                <div class="feature-ai-box">
+                  <span class="stat-label">Your XI Count</span>
+                  <span class="stat-value">
+                    <%= team.myPlayers ? team.myPlayers.length : 0 %>/11
+                  </span>
+                </div>
+              </div>
+
+              <div class="fantasy-team-lists">
+                <div class="fantasy-mini-list">
+                  <h4>Your Playing XI</h4>
+                  <ul>
+                    <% if (team.myPlayers && team.myPlayers.length > 0) { %>
+                      <% team.myPlayers.forEach(player => { %>
+                        <li>
+                          <span><%= player.name %></span>
+                          <span class="mini-role-tags">
+                            <% if (player.isCaptain) { %><b>C</b><% } %>
+                            <% if (player.isViceCaptain) { %><b>VC</b><% } %>
+                            <% if (player.isWicketKeeper) { %><b>WK</b><% } %>
+                          </span>
+                        </li>
+                      <% }) %>
+                    <% } %>
+                  </ul>
+                </div>
+
+                <div class="fantasy-mini-list">
+                  <h4>Opponent Playing XI</h4>
+                  <ul>
+                    <% if (team.opponentPlayers && team.opponentPlayers.length > 0) { %>
+                      <% team.opponentPlayers.forEach(player => { %>
+                        <li>
+                          <span><%= player.name %></span>
+                          <span class="mini-role-tags">
+                            <% if (player.isCaptain) { %><b>C</b><% } %>
+                            <% if (player.isViceCaptain) { %><b>VC</b><% } %>
+                            <% if (player.isWicketKeeper) { %><b>WK</b><% } %>
+                          </span>
+                        </li>
+                      <% }) %>
+                    <% } %>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="ai-why-box" style="margin-top: 18px;">
+                <p class="section-mini">AI EXPLANATION</p>
+                <p><%= team.prediction?.reason || "No explanation available" %></p>
+              </div>
+
+              <div class="prediction-detail-actions" style="margin-top: 16px;">
+                <a href="/fantasy" class="btn-outline">Create Again</a>
+
+                <form
+                  method="POST"
+                  action="/my-fantasy-teams/delete/<%= team._id %>"
+                  onsubmit="return confirm('Are you sure you want to delete this fantasy team?');"
+                >
+                  <button type="submit" class="delete-team-btn">Delete Team</button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

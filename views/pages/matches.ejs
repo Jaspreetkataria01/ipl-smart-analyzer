@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">DATASET BASED</p>
+          <h2 class="section-title">IPL Matches</h2>
+        </div>
+      </div>
+
+      <form method="GET" action="/matches" class="filter-form match-filter-form">
+        <select name="team">
+          <option value="">All Teams</option>
+          <% teams.forEach(team => { %>
+            <option value="<%= team %>" <%= query.team === team ? "selected" : "" %>>
+              <%= team %>
+            </option>
+          <% }) %>
+        </select>
+
+        <select name="season">
+          <option value="">All Years</option>
+          <% seasons.forEach(season => { %>
+            <option value="<%= season %>" <%= String(query.season) === String(season) ? "selected" : "" %>>
+              <%= season %>
+            </option>
+          <% }) %>
+        </select>
+
+        <button type="submit" class="btn-primary">Apply</button>
+      </form>
+
+      <div class="card-grid">
+        <% if (!matches || matches.length === 0) { %>
+          <p>No matches found.</p>
+        <% } %>
+
+        <% if (matches && matches.length > 0) { %>
+          <% matches.forEach(match => { %>
+            <div class="ipl-card match-card">
+              <div class="vs-line">
+                <%= match.home || match.team1 || "Team 1" %>
+                <span>VS</span>
+                <%= match.away || match.team2 || "Team 2" %>
+              </div>
+
+              <p><strong>Season:</strong> <%= match.season || "N/A" %></p>
+              <p><strong>Venue:</strong> <%= match.venue || "Unknown Venue" %></p>
+
+              <p>
+                <strong>Date:</strong>
+                <%= match.date
+                  ? new Date(match.date).toLocaleDateString("en-CA")
+                  : match.matchDate
+                    ? new Date(match.matchDate).toLocaleDateString("en-CA")
+                    : "N/A" %>
+              </p>
+
+              <p><strong>Winner:</strong> <%= match.winner || "Not decided yet" %></p>
+              <p><strong>Status:</strong> <%= match.status || "scheduled" %></p>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

@@ -1,0 +1,174 @@
+season,team_code,team_name,player_name,deduction_inr_lakh,deduction_inr_crore,is_overseas,is_traded,source_file
+2026,CSK,Chennai Super Kings,Anshul Kamboj,340,3.4,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Gurjapneet Singh,220,2.2,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Jamie Overton,150,1.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,MS Dhoni,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Mukesh Choudhary,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Nathan Ellis,200,2.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Noor Ahmad,1000,10.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Ramakrishna Ghosh,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Sanju Samson,1800,18.0,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Ruturaj Gaikwad,1800,18.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Shivam Dube,1200,12.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Shreyas Gopal,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Syed Khaleel Ahmed,480,4.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Ayush Mhatre,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Dewald Brevis,220,2.2,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,CSK,Chennai Super Kings,Urvil Patel,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Abhishek Porel,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Ajay Mandal,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Ashutosh Sharma,380,3.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Axar Patel,1650,16.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Dushmantha Chameera,75,0.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Karun Nair,50,0.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,KL Rahul,1400,14.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Kuldeep Yadav,1325,13.25,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Madhav Tiwari,40,0.4,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Mitchell Starc,1175,11.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Mukesh Kumar,800,8.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Nitish Rana,420,4.2,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Sameer Rizvi,95,0.95,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,T. Natarajan,1075,10.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Tripurana Vijay,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Tristan Stubbs,1000,10.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,DC,Delhi Capitals,Vipraj Nigam,50,0.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Anuj Rawat,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Glenn Phillips,200,2.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Gurnoor Singh Brar,130,1.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Ishant Sharma,75,0.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Jayant Yadav,75,0.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Jos Buttler,1575,15.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Kagiso Rabada,1075,10.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Kumar Kushagra,65,0.65,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Manav Suthar,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Mohammad Siraj,1225,12.25,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Mohd. Arshad Khan,130,1.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Nishant Sindhu,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Prasidh Krishna,950,9.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,R. Sai Kishore,200,2.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Rahul Tewatia,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Rashid Khan,1800,18.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Sai Sudharsan,850,8.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Shahrukh Khan,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Shubman Gill,1650,16.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,GT,Gujarat Titans,Washington Sundar,320,3.2,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Ajinkya Rahane,150,1.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Angkrish Raghuvanshi,300,3.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Anukul Roy,40,0.4,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Harshit Rana,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Manish Pandey,75,0.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Ramandeep Singh,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Rinku Singh,1300,13.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Rovman Powell,150,1.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Sunil Narine,1200,12.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Umran Malik,75,0.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Vaibhav Arora,180,1.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,KKR,Kolkata Knight Riders,Varun Chakaravarthy,1200,12.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Abdul Samad,420,4.2,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Aiden Markram,200,2.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Akash Singh,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Arjun Tendulkar,30,0.3,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Arshin Kulkarni,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Avesh Khan,975,9.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Ayush Badoni,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Digvesh Rathi,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Himmat Singh,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Manimaran Siddharth,75,0.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Matthew Breetzke,75,0.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Mayank Yadav,1100,11.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Md Shami,1000,10.0,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Mitchell Marsh,340,3.4,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Mohsin Khan,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Nicholas Pooran,2100,21.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Prince Yadav,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Rishabh Pant,2700,27.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,LSG,Lucknow Super Giants,Shahbaz Ahmed,240,2.4,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Allah Ghazanfar,480,4.8,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Ashwani Kumar,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Corbin Bosch,75,0.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Deepak Chahar,925,9.25,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Hardik Pandya,1635,16.35,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Jasprit Bumrah,1800,18.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Mayank Markande,30,0.3,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Mitchell Santner,200,2.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Naman Dhir,525,5.25,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Raghu Sharma,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Raj Angad Bawa,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Robin Minz,65,0.65,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Rohit Sharma,1630,16.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Ryan Rickelton,100,1.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Shardul Thakur,200,2.0,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Sherfane Rutherford,260,2.6,True,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Suryakumar Yadav,1635,16.35,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Tilak Verma,800,8.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Trent Boult,1250,12.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,MI,Mumbai Indians,Will Jacks,525,5.25,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Arshdeep Singh,1800,18.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Azmatullah Omarzai,240,2.4,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Harnoor Pannu,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Harpreet Brar,150,1.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Lockie Ferguson,200,2.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Marco Jansen,700,7.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Marcus Stoinis,1100,11.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Mitch Owen,300,3.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Musheer Khan,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Nehal Wadhera,420,4.2,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Prabhsimran Singh,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Priyansh Arya,380,3.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Pyla Avinash,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Shashank Singh,550,5.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Shreyas Iyer,2675,26.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Suryansh Shedge,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Vishnu Vinod,95,0.95,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Vyshak Vijaykumar,180,1.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Xavier Bartlett,80,0.8,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Yash Thakur,160,1.6,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,PBKS,Punjab Kings,Yuzvendra Chahal,1800,18.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Dhruv Jurel,1400,14.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Donovan Ferreira,100,1.0,True,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Jofra Archer,1250,12.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Kwena Maphaka,150,1.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Lhuan-Dre Pretorious,30,0.3,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Nandre Burger,350,3.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Ravindra Jadeja,1400,14.0,False,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Sam Curran,240,2.4,True,True,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Sandeep Sharma,400,4.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Shimron Hetmyer,1100,11.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Shubham Dubey,80,0.8,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Tushar Deshpande,650,6.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Vaibhav Suryavanshi,110,1.1,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Yashaswi Jaiswal,1800,18.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Yudhvir Charak,35,0.35,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RR,Rajasthan Royals,Riyan Parag,1400,14.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Abhinandan Singh,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Bhuvneshwar Kumar,1075,10.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Devdutt Padikkal,200,2.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Jacob Bethell,260,2.6,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Jitesh Sharma,1100,11.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Josh Hazlewood,1250,12.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Krunal Pandya,575,5.75,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Nuwan Thushara,160,1.6,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Phil Salt,1150,11.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Rajat Patidar,1100,11.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Rasikh Dar,600,6.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Romario Shepherd,150,1.5,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Suyash Sharma,260,2.6,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Swapnil Singh,50,0.5,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Tim David,300,3.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Virat Kohli,2100,21.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,RCB,Royal Challengers Bengaluru,Yash Dayal,500,5.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Abhishek Sharma,1400,14.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Aniket Verma,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Brydon Carse,100,1.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Eshan Malinga,120,1.2,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Harsh Dubey,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Harshal Patel,800,8.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Heinrich Klaasen,2300,23.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Ishan Kishan,1125,11.25,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Jaydev Unadkat,100,1.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Kamindu Mendis,75,0.75,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Nitish Kumar Reddy,600,6.0,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Pat Cummins,1800,18.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Smaran Ravichandaran,30,0.3,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Travis Head,1400,14.0,True,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf
+2026,SRH,Sunrisers Hyderabad,Zeeshan Ansari,40,0.4,False,False,1763209725967_TATA IPL 2026 - Playing Squad - 15.11.2025 (1).pdf

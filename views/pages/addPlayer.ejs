@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Player</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <div class="form-card">
+      <h1>Add New Player</h1>
+      <%- include("../partials/message") %>
+
+      <form method="POST" action="/admin/players">
+        <input type="text" name="name" placeholder="Player Name" required />
+        <input type="text" name="team" placeholder="Team" required />
+
+        <select name="role" required>
+          <option value="">Select Role</option>
+          <option value="Batter">Batter</option>
+          <option value="Bowler">Bowler</option>
+          <option value="All-Rounder">All-Rounder</option>
+          <option value="Wicket-Keeper">Wicket-Keeper</option>
+        </select>
+
+        <input type="number" name="matchesPlayed" placeholder="Matches Played" />
+        <input type="number" name="totalRuns" placeholder="Total Runs" />
+        <input type="number" name="totalWickets" placeholder="Total Wickets" />
+        <input type="number" step="0.1" name="strikeRate" placeholder="Strike Rate" />
+        <input type="number" step="0.1" name="economy" placeholder="Economy" />
+        <input type="number" name="predictionScore" placeholder="Prediction Score" />
+
+        <button type="submit" class="btn-primary full-btn">Add Player</button>
+      </form>
+    </div>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

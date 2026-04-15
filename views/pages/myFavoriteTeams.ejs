@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">MY IPL PICKS</p>
+          <h2 class="section-title">Favorite Teams</h2>
+        </div>
+      </div>
+
+      <% if (!teams || teams.length === 0) { %>
+        <div class="empty-fantasy-box">
+          <h3>No favorite teams yet</h3>
+          <p>Choose your favorite IPL teams and access them quickly from your account.</p>
+          <a href="/squads" class="btn-primary">Browse Teams</a>
+        </div>
+      <% } %>
+
+      <% if (teams && teams.length > 0) { %>
+        <div class="favorite-team-grid">
+          <% teams.forEach(team => { %>
+            <div class="favorite-team-card">
+              <a href="/my-favorite-teams/<%= team.teamCode %>" class="favorite-team-link">
+                <div class="favorite-team-logo-wrap">
+                  <img
+                    src="<%= team.teamLogo || '/images/ipl-logo.png' %>"
+                    alt="<%= team.teamName %>"
+                    class="favorite-team-logo"
+                  />
+                </div>
+
+                <div class="favorite-team-content">
+                  <p class="favorite-team-mini">FAVORITE TEAM</p>
+                  <h3><%= team.teamName %></h3>
+                  <span class="favorite-team-code"><%= team.teamCode.toUpperCase() %></span>
+                </div>
+              </a>
+
+              <form method="POST" action="/favorite-teams/remove" class="favorite-team-remove-form">
+                <input type="hidden" name="teamCode" value="<%= team.teamCode %>">
+                <input type="hidden" name="redirectTo" value="/my-favorite-teams">
+                <button type="submit" class="delete-team-btn">Remove</button>
+              </form>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

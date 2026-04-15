@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="auth-page">
+    <div class="auth-overlay">
+      <div class="container auth-container">
+        <div class="auth-left">
+          <p class="auth-tag">WELCOME BACK</p>
+          <h1>Login to Your IPL Space</h1>
+          <p class="auth-text">
+            Access your profile, explore 2026 fixtures, view top predicted batsmen,
+            and continue your IPL analysis journey.
+          </p>
+
+          <div class="auth-feature-list">
+            <div class="auth-feature-card">
+              <span>🔥</span>
+              <div>
+                <h4>AI Predictions</h4>
+                <p>See predicted top batsmen for the season.</p>
+              </div>
+            </div>
+
+            <div class="auth-feature-card">
+              <span>📊</span>
+              <div>
+                <h4>Smart Stats</h4>
+                <p>Check runs, averages, strike rates, and more.</p>
+              </div>
+            </div>
+
+            <div class="auth-feature-card">
+              <span>👤</span>
+              <div>
+                <h4>Your Profile</h4>
+                <p>Manage your account and session securely.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-right">
+          <div class="auth-card">
+            <p class="auth-card-mini">LOGIN</p>
+            <h2>Enter Your Account</h2>
+            <%- include("../partials/message") %>
+
+            <form method="POST" action="/login" class="auth-form">
+              <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="Enter your email" required />
+              </div>
+
+              <div class="input-group">
+                <label>Password</label>
+                <input type="password" name="password" placeholder="Enter password" required />
+              </div>
+
+              <button type="submit" class="auth-btn">Login Now</button>
+            </form>
+
+            <p class="auth-switch">
+              Don’t have an account?
+              <a href="/register">Register here</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

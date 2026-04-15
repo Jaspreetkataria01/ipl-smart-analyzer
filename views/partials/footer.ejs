@@ -1,0 +1,221 @@
+<footer class="footer-premium">
+  <div class="footer-top-line"></div>
+
+  <div class="container footer-premium-grid">
+    <div class="footer-brand-block">
+      <div class="footer-brand-row">
+        <img src="/images/ipl-logo.png" alt="IPL Logo" class="footer-brand-logo" />
+        <div>
+          <h3>IPL Smart Analyzer</h3>
+          <p class="footer-tagline">AI-powered cricket insights for real IPL fans</p>
+        </div>
+      </div>
+
+      <p class="footer-brand-text">
+        Explore players, matches, fantasy teams, AI predictions, and live score updates
+        in one premium cricket dashboard built for analysis and fan engagement.
+      </p>
+
+      <div class="footer-mini-badges">
+        <span>AI Predictions</span>
+<span>
+<a href="<%= currentUser ? '/fantasy' : '/login' %>">Fantasy</a>
+</span>
+<span>
+  <a href="<%= currentUser ? '/my-fantasy-teams' : '/login' %>">My Teams</a>
+</span>
+
+      </div>
+    </div>
+
+    <div class="footer-link-block">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/players">Players</a></li>
+        <li><a href="/matches">Matches</a></li>
+        <li><a href="/predictions">Predictions</a></li>
+        <li><a href="/fantasy">Fantasy</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-link-block">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="/contact">Contact Us</a></li>
+        <li><a href="/privacy">Privacy Policy</a></li>
+        <li><a href="/login">Login</a></li>
+        <li><a href="/register">Register</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-contact-block">
+      <h4>Get in Touch</h4>
+
+      <div class="footer-contact-card">
+        <p><strong>Email:</strong> support@iplanalyzer.com</p>
+        <p><strong>Location:</strong> Canada</p>
+        <p><strong>Status:</strong> AI Features Available for Members</p>
+      </div>
+
+      <a href="/contact" class="footer-cta-btn">Contact Support</a>
+    </div>
+  </div>
+
+  <div class="container footer-bottom-premium">
+    <div class="footer-bottom-left">
+      <span>© 2026 IPL Smart Analyzer</span>
+      <span class="footer-dot">•</span>
+      <span>All Rights Reserved</span>
+    </div>
+
+    <div class="footer-bottom-right">
+      <a href="/privacy">Privacy</a>
+      <a href="/contact">Support</a>
+    </div>
+  </div>
+ <div id="chatbot-btn" data-logged-in="<%= currentUser ? 'yes' : 'no' %>">
+  💬
+</div>
+
+<div id="chatbot-box">
+  <div class="chat-header">
+    <div class="chat-header-left">
+      <div class="chat-bot-avatar">🤖</div>
+      <div>
+        <h4>IPL AI Assistant</h4>
+        <p>Smart cricket help</p>
+      </div>
+    </div>
+    <span id="close-chat">✖</span>
+  </div>
+
+  <div id="chat-messages">
+    <div class="bot-msg">
+      Hey! I can help with IPL players, teams, captains, squads, fantasy picks, and match predictions.
+    </div>
+
+    <div class="chat-suggestions">
+      <button onclick="quickAsk('Who is the top batsman?')">Top batsman</button>
+      <button onclick="quickAsk('Who is the top bowler?')">Top bowler</button>
+      <button onclick="quickAsk('Who is captain of MI?')">MI captain</button>
+      <button onclick="quickAsk('Show CSK squad')">CSK squad</button>
+      <button onclick="quickAsk('Who will win MI vs CSK?')">MI vs CSK</button>
+      <button onclick="quickAsk('Best fantasy captain?')">Fantasy captain</button>
+    </div>
+  </div>
+
+  <div class="chat-input-wrap">
+    <input type="text" id="chat-input" placeholder="Ask anything about IPL..." />
+    <button id="send-chat-btn" onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  const chatbotBtn = document.getElementById("chatbot-btn");
+  const chatBox = document.getElementById("chatbot-box");
+  const closeBtn = document.getElementById("close-chat");
+  const chatMessages = document.getElementById("chat-messages");
+  const chatInput = document.getElementById("chat-input");
+
+  chatbotBtn.addEventListener("click", function () {
+    if (this.dataset.loggedIn === "yes") {
+      openChatbot();
+    } else {
+      window.location.href = "/login";
+    }
+  });
+
+  closeBtn.addEventListener("click", closeChatbot);
+
+  function openChatbot() {
+    chatBox.style.display = "flex";
+    setTimeout(() => {
+      chatBox.classList.add("show-chat");
+      chatInput.focus();
+    }, 10);
+  }
+
+  function closeChatbot() {
+    chatBox.classList.remove("show-chat");
+    setTimeout(() => {
+      chatBox.style.display = "none";
+    }, 250);
+  }
+
+  function appendUserMessage(msg) {
+    const div = document.createElement("div");
+    div.className = "user-msg";
+    div.textContent = msg;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function appendBotMessage(msg) {
+    const div = document.createElement("div");
+    div.className = "bot-msg";
+    div.textContent = msg;
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function appendTyping() {
+    const div = document.createElement("div");
+    div.className = "bot-msg typing-msg";
+    div.id = "typingMsg";
+    div.innerHTML = "<span></span><span></span><span></span>";
+    chatMessages.appendChild(div);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function removeTyping() {
+    const typing = document.getElementById("typingMsg");
+    if (typing) typing.remove();
+  }
+
+  async function sendMessage() {
+    const msg = chatInput.value.trim();
+    if (!msg) return;
+
+    appendUserMessage(msg);
+    chatInput.value = "";
+    appendTyping();
+
+    try {
+      const res = await fetch("/chatbot", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ message: msg })
+      });
+
+      removeTyping();
+
+      if (res.redirected) {
+        window.location.href = res.url;
+        return;
+      }
+
+      const data = await res.json();
+      appendBotMessage(data.reply || "Sorry, I could not answer that.");
+    } catch (error) {
+      removeTyping();
+      appendBotMessage("Something went wrong while getting the answer.");
+    }
+  }
+
+  function quickAsk(text) {
+    chatInput.value = text;
+    sendMessage();
+  }
+
+  chatInput.addEventListener("keypress", function (e) {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+</script>
+
+  
+</footer>

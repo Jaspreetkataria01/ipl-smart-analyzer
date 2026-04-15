@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Match</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <div class="form-card">
+      <h1>Add New Match</h1>
+      <%- include("../partials/message") %>
+
+      <form method="POST" action="/admin/matches">
+        <input type="text" name="season" placeholder="Season" required />
+        <input type="text" name="team1" placeholder="Team 1" required />
+        <input type="text" name="team2" placeholder="Team 2" required />
+        <input type="text" name="venue" placeholder="Venue" />
+        <input type="date" name="matchDate" />
+
+        <select name="status">
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+        </select>
+
+        <input type="text" name="winner" placeholder="Winner (optional)" />
+
+        <button type="submit" class="btn-primary full-btn">Add Match</button>
+      </form>
+    </div>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

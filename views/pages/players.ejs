@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Players</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">DATASET BASED</p>
+          <h2 class="section-title">All IPL Players</h2>
+        </div>
+      </div>
+
+   <form method="GET" action="/players" class="filter-form">
+  <input
+    type="text"
+    name="q"
+    placeholder="Search player name"
+    value="<%= query.q || '' %>"
+  />
+
+  <select name="team">
+    <option value="">All Teams</option>
+    <% teams.forEach(team => { %>
+      <option value="<%= team %>" <%= query.team === team ? "selected" : "" %>>
+        <%= team %>
+      </option>
+    <% }) %>
+  </select>
+
+  <select name="type">
+    <option value="all" <%= (query.type || "all") === "all" ? "selected" : "" %>>All Players</option>
+    <option value="batsmen" <%= query.type === "batsmen" ? "selected" : "" %>>Batsmen</option>
+    <option value="bowlers" <%= query.type === "bowlers" ? "selected" : "" %>>Bowlers</option>
+  </select>
+
+  <select name="sort">
+    <option value="-total_runs" <%= query.sort === "-total_runs" || !query.sort ? "selected" : "" %>>Runs High to Low</option>
+    <option value="-strike_rate" <%= query.sort === "-strike_rate" ? "selected" : "" %>>Strike Rate High to Low</option>
+    <option value="-average" <%= query.sort === "-average" ? "selected" : "" %>>Average High to Low</option>
+    <option value="-fifties" <%= query.sort === "-fifties" ? "selected" : "" %>>Most 50s</option>
+    <option value="-hundreds" <%= query.sort === "-hundreds" ? "selected" : "" %>>Most 100s</option>
+    <option value="-wickets" <%= query.sort === "-wickets" ? "selected" : "" %>>Wickets High to Low</option>
+    <option value="economy" <%= query.sort === "economy" ? "selected" : "" %>>Economy Low to High</option>
+    <option value="name" <%= query.sort === "name" ? "selected" : "" %>>Name A-Z</option>
+  </select>
+
+  <button type="submit" class="btn-primary">Apply</button>
+</form>
+
+     <div class="card-grid">
+  <% if (!players || players.length === 0) { %>
+    <p>No players found.</p>
+  <% } %>
+
+  <% if (players && players.length > 0) { %>
+    <% players.forEach(player => { %>
+      <div class="ipl-card player-card">
+        <div class="role-chip"><%= player.role || "Player" %></div>
+
+        <h3><%= player.name %></h3>
+        <p><strong>Team:</strong> <%= player.team || "Unknown" %></p>
+
+        <% if (player.playerType === "batsman") { %>
+          <p><strong>Runs:</strong> <%= player.totalRuns ?? 0 %></p>
+          <p><strong>Strike Rate:</strong> <%= player.strikeRate ?? 0 %></p>
+          <p><strong>Average:</strong> <%= player.average ?? 0 %></p>
+          <p><strong>50s:</strong> <%= player.fifties ?? 0 %></p>
+          <p><strong>100s:</strong> <%= player.hundreds ?? 0 %></p>
+        <% } %>
+
+        <% if (player.playerType === "bowler") { %>
+          <p><strong>Wickets:</strong> <%= player.wickets ?? 0 %></p>
+          <p><strong>Economy:</strong> <%= player.economy ?? 0 %></p>
+          <p><strong>Average:</strong> <%= player.average ?? 0 %></p>
+          <p><strong>Strike Rate:</strong> <%= player.strikeRate ?? 0 %></p>
+        <% } %>
+
+        <a href="/players/<%= player._id %>?type=<%= player.playerType %>" class="card-link">
+          View Details
+        </a>
+      </div>
+    <% }) %>
+  <% } %>
+</div>
+
+  
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

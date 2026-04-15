@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <section class="ipl-hero">
+    <div class="hero-overlay">
+      <div class="container hero-content">
+        <div class="hero-left">
+          <div class="league-pill">OFFICIAL IPL STYLE EXPERIENCE</div>
+          <h1>Feel the Real IPL Vibe</h1>
+          <p>
+            Explore players, matches, team squads, and AI-powered IPL predictions
+            in one premium cricket dashboard built for true fans.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="/players" class="btn-main">Explore Players</a>
+            <a href="/predictions" class="btn-outline">Run AI Prediction</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat-box">
+              <h3><%= topPlayers ? topPlayers.length : 0 %>+</h3>
+              <p>Top Players</p>
+            </div>
+            <div class="hero-stat-box">
+              <h3><%= upcomingMatches ? upcomingMatches.length : 0 %>+</h3>
+              <p>Fixtures</p>
+            </div>
+            <div class="hero-stat-box">
+              <h3>2026</h3>
+              <p>Season Focus</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-panel">
+            <img src="/images/ipl-logo.png" alt="IPL" class="hero-panel-logo" />
+            <h3>Premier League Dashboard</h3>
+            <p>
+              Track top players, upcoming fixtures, squad members, and AI match
+              predictions with batting and bowling analysis.
+            </p>
+
+            <div class="panel-tags">
+              <a href="/players" class="panel-link-tag">Players</a>
+              <a href="/matches" class="panel-link-tag">Matches</a>
+              <a href="/predictions" class="panel-link-tag">Predictions</a>
+              <a href="/squads" class="panel-link-tag">Teams</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="banner-strip">
+    <div class="container banner-inner">
+      <div class="banner-box">
+        <span class="banner-number"><%= topPlayers ? topPlayers.length : 0 %>+</span>
+        <span class="banner-label">Top Players</span>
+      </div>
+      <div class="banner-box">
+        <span class="banner-number"><%= upcomingMatches ? upcomingMatches.length : 0 %>+</span>
+        <span class="banner-label">Fixtures</span>
+      </div>
+      <div class="banner-box">
+        <span class="banner-number">AI</span>
+        <span class="banner-label">Prediction Engine</span>
+      </div>
+      <div class="banner-box">
+        <span class="banner-number">2026</span>
+        <span class="banner-label">Season Mode</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+    <section class="home-section">
+  <div class="section-head">
+    <div>
+      <p class="section-mini">LIVE API</p>
+      <h2 class="section-title">Live IPL Match Center</h2>
+    </div>
+  </div>
+
+ <% if (!liveMatch) { %>
+  <p>No live IPL match available right now.</p>
+<% } %>
+
+<% if (liveMatch) { %>
+  <div class="live-match-card">
+
+    <div class="live-match-top">
+      <span class="live-ai-badge">LIVE</span>
+      <span class="venue-pill"><%= liveMatch.venue || "Venue TBA" %></span>
+    </div>
+
+    <div class="feature-vs-line">
+      <h3><%= liveMatch.teamA %></h3>
+      <span>VS</span>
+      <h3><%= liveMatch.teamB %></h3>
+    </div>
+
+    <p><strong>Status:</strong> <%= liveMatch.status || "Live" %></p>
+
+    <p><strong>Toss:</strong> 
+      <%= liveMatch.toss || "Toss info not available" %>
+    </p>
+
+    <div class="live-score-grid">
+
+      <div class="feature-ai-box">
+        <span class="stat-label"><%= liveMatch.teamA %></span>
+        <span class="stat-value small-value"><%= liveMatch.teamAScore %></span>
+      </div>
+
+      <div class="feature-ai-box">
+        <span class="stat-label"><%= liveMatch.teamB %></span>
+        <span class="stat-value small-value"><%= liveMatch.teamBScore %></span>
+      </div>
+
+    </div>
+
+  </div>
+<% } %>
+</section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">AI FEATURED MATCH</p>
+          <h2 class="section-title">AI Match of the Day</h2>
+        </div>
+        <a href="/predictions" class="see-link">Open Prediction Lab</a>
+      </div>
+
+      <% if (!matchOfTheDay) { %>
+        <p>No AI match available right now.</p>
+      <% } %>
+
+      <% if (matchOfTheDay) { %>
+        <div class="ai-feature-match-card">
+          <div class="ai-feature-top">
+            <span class="live-ai-badge">AI PICK</span>
+            <span class="venue-pill"><%= matchOfTheDay.venue || "Venue TBA" %></span>
+          </div>
+
+          <div class="feature-vs-line">
+            <h3><%= matchOfTheDay.home || matchOfTheDay.team1 %></h3>
+            <span>VS</span>
+            <h3><%= matchOfTheDay.away || matchOfTheDay.team2 %></h3>
+          </div>
+
+          <p><strong>Date:</strong> <%= matchOfTheDay.date || "TBA" %></p>
+
+          <div class="feature-ai-grid">
+            <div class="feature-ai-box">
+              <span class="stat-label">Predicted Winner</span>
+              <span class="stat-value small-value"><%= matchOfTheDay.prediction.winner %></span>
+            </div>
+
+            <div class="feature-ai-box">
+              <span class="stat-label">Confidence</span>
+              <span class="stat-value"><%= matchOfTheDay.prediction.confidence %>%</span>
+            </div>
+
+            <div class="feature-ai-box">
+              <span class="stat-label">Top Scorer</span>
+              <span class="stat-value small-value">
+                <%= matchOfTheDay.prediction.projectedTopScorer
+                  ? matchOfTheDay.prediction.projectedTopScorer.batter
+                  : "N/A" %>
+              </span>
+            </div>
+
+            <div class="feature-ai-box">
+              <span class="stat-label">Top Bowler</span>
+              <span class="stat-value small-value">
+                <%= matchOfTheDay.prediction.projectedTopWicketTaker
+                  ? (matchOfTheDay.prediction.projectedTopWicketTaker.PLAYER ||
+                     matchOfTheDay.prediction.projectedTopWicketTaker.bowler ||
+                     matchOfTheDay.prediction.projectedTopWicketTaker.name ||
+                     "N/A")
+                  : "N/A" %>
+              </span>
+            </div>
+          </div>
+
+          <div class="prediction-detail-actions">
+            <a href="/prediction/<%= matchOfTheDay._id %>" class="btn-primary">Full AI Analysis</a>
+          </div>
+        </div>
+      <% } %>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">AI INSIGHTS</p>
+          <h2 class="section-title">Top Predicted Players</h2>
+        </div>
+        <a href="/players" class="see-link">View All</a>
+      </div>
+
+      <div class="card-grid">
+        <% if (!topPlayers || topPlayers.length === 0) { %>
+          <p>No AI player data found right now.</p>
+        <% } %>
+
+        <% if (topPlayers && topPlayers.length > 0) { %>
+          <% topPlayers.forEach(player => { %>
+            <div class="ipl-card player-card">
+              <div class="role-chip"><%= player.role || "Batter" %></div>
+              <h3><%= player.name || player.batter %></h3>
+              <p><strong>Team:</strong> <%= player.team || "Unknown" %></p>
+              <p><strong>Runs:</strong> <%= player.totalRuns || player.total_runs || 0 %></p>
+              <p><strong>Average:</strong> <%= player.average || 0 %></p>
+              <p><strong>Strike Rate:</strong> <%= player.strikeRate || player.strike_rate || 0 %></p>
+              <p><strong>50s:</strong> <%= player.fifties || 0 %></p>
+              <p><strong>100s:</strong> <%= player.hundreds || 0 %></p>
+              <p><strong>Prediction Score:</strong> <%= player.predictionScore || 0 %></p>
+              <span class="card-link">AI Predicted Top Batsman</span>
+            </div>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">LIVE / CURRENT SEASON</p>
+          <h2 class="section-title">IPL Match Fixtures</h2>
+        </div>
+        <a href="/matches" class="see-link">View All</a>
+      </div>
+
+      <div class="card-grid">
+        <% if (!upcomingMatches || upcomingMatches.length === 0) { %>
+          <p>No 2026 IPL matches found right now.</p>
+        <% } %>
+
+        <% if (upcomingMatches && upcomingMatches.length > 0) { %>
+          <% upcomingMatches.forEach(match => { %>
+            <a href="/prediction/<%= match._id %>" class="ipl-card match-card" style="text-decoration:none;">
+              <div class="vs-line">
+                <%= match.home || match.team1 %> <span>VS</span> <%= match.away || match.team2 %>
+              </div>
+              <p><strong>Match No:</strong> <%= match.matchNo || "N/A" %></p>
+              <p><strong>Date:</strong> <%= match.date || "TBA" %></p>
+              <p><strong>Day:</strong> <%= match.day || "TBA" %></p>
+              <p><strong>Time:</strong> <%= match.startTime || "TBA" %></p>
+              <p><strong>Venue:</strong> <%= match.venue || "TBA" %></p>
+              <p><strong>Status:</strong> <%= match.status || "scheduled" %></p>
+              <span class="card-link">Open AI Prediction</span>
+            </a>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="trophy-section">
+      <div class="trophy-left">
+        <img src="/images/ipl-trophy.jpg" alt="IPL Trophy" class="trophy-img" />
+      </div>
+      <div class="trophy-right">
+        <p class="section-mini">LEAGUE SPIRIT</p>
+        <h2 class="section-title">Made Only for IPL Feel</h2>
+        <p>
+          This website is focused only on IPL, so the whole design, color theme,
+          images, and layout are built to match the Indian Premier League vibe.
+          The platform combines player stats, team squads, 2026 fixtures, and
+          AI-based match predictions in one place.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

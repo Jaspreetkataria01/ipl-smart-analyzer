@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">MY PLAYER PICKS</p>
+          <h2 class="section-title">My Favorite Players</h2>
+        </div>
+      </div>
+
+      <% if (message) { %>
+        <div class="contact-message-box"><%= message %></div>
+      <% } %>
+
+      <% if (!favorites || favorites.length === 0) { %>
+        <div class="empty-fantasy-box">
+          <h3>No favorite players yet</h3>
+          <p>Add your favorite IPL players and keep them saved in your account.</p>
+          <a href="/players" class="btn-primary">Browse Players</a>
+        </div>
+      <% } %>
+
+      <% if (favorites && favorites.length > 0) { %>
+        <div class="card-grid">
+          <% favorites.forEach(player => { %>
+            <div class="ipl-card player-card">
+              <div class="role-chip"><%= player.role %></div>
+              <h3><%= player.name %></h3>
+              <p><strong>Team:</strong> <%= player.team %></p>
+              <p><strong>Type:</strong> <%= player.playerType %></p>
+
+              <div class="prediction-detail-actions" style="margin-top: 14px;">
+                <a href="/players" class="btn-outline">View Players</a>
+
+                <form method="POST" action="/favorites/remove">
+                  <input type="hidden" name="playerId" value="<%= player.playerId %>">
+                  <input type="hidden" name="playerType" value="<%= player.playerType %>">
+                  <button type="submit" class="delete-team-btn">Remove</button>
+                </form>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>

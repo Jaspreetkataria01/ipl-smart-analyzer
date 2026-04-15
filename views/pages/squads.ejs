@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include("../partials/navbar") %>
+
+  <main class="container page-section">
+    <%- include("../partials/message") %>
+
+    <section class="home-section">
+      <div class="section-head">
+        <div>
+          <p class="section-mini">CURRENT SEASON</p>
+          <h2 class="section-title">IPL 2026 Squad Members</h2>
+          <p class="privacy-subtitle" style="max-width: 760px;">
+            Explore official squad members team by team and save your favorite IPL teams for quick access.
+          </p>
+        </div>
+      </div>
+
+      <div class="teams-grid">
+        <% if (!teams || teams.length === 0) { %>
+          <p>No squad data found.</p>
+        <% } %>
+
+        <% if (teams && teams.length > 0) { %>
+          <% teams.forEach(team => { %>
+            <% 
+              const safeCode = (team.team_code || "").toLowerCase();
+              const safeName = (team.team_name || "").toLowerCase();
+              const validPlayers = (team.players || []).filter(player => 
+                player && !player.toLowerCase().includes("unknown")
+              );
+            %>
+
+            <% if (
+              safeCode &&
+              safeName &&
+              safeCode !== "unk" &&
+              !safeName.includes("unknown") &&
+              validPlayers.length > 0
+            ) { %>
+              <div class="team-squad-card">
+                <div class="team-squad-header">
+                  <img
+                    src="<%= team.logo %>"
+                    alt="<%= team.team_name %>"
+                    class="team-squad-logo"
+                    onerror="this.src='/images/ipl-logo.png'"
+                  />
+
+                  <div class="team-squad-title-wrap">
+                    <p class="team-code"><%= team.team_code.toUpperCase() %></p>
+                    <h3><%= team.team_name %></h3>
+
+                    <% if (currentUser) { %>
+                      <% if (favoriteTeamCodes && favoriteTeamCodes.includes(team.team_code.toLowerCase())) { %>
+                        <form method="POST" action="/favorite-teams/remove" class="favorite-team-form">
+                          <input type="hidden" name="teamCode" value="<%= team.team_code %>">
+                          <input type="hidden" name="redirectTo" value="/squads">
+                          <button type="submit" class="favorite-team-btn-added">
+                            ⭐ Favorited
+                          </button>
+                        </form>
+                      <% } else { %>
+                        <form method="POST" action="/favorite-teams/add" class="favorite-team-form">
+                          <input type="hidden" name="teamName" value="<%= team.team_name %>">
+                          <input type="hidden" name="teamCode" value="<%= team.team_code %>">
+                          <input type="hidden" name="teamLogo" value="<%= team.logo %>">
+                          <input type="hidden" name="redirectTo" value="/squads">
+                          <button type="submit" class="favorite-team-btn">
+                            ⭐ Add Favorite Team
+                          </button>
+                        </form>
+                      <% } %>
+                    <% } else { %>
+                      <a href="/login" class="favorite-team-btn">
+                        ⭐ Login to Favorite
+                      </a>
+                    <% } %>
+                  </div>
+                </div>
+
+                <div class="team-player-list">
+                  <% validPlayers.forEach(player => { %>
+                    <div class="team-player-pill"><%= player %></div>
+                  <% }) %>
+                </div>
+              </div>
+            <% } %>
+          <% }) %>
+        <% } %>
+      </div>
+    </section>
+  </main>
+
+  <%- include("../partials/footer") %>
+</body>
+</html>
